@@ -119,4 +119,4 @@ mvn liquibase:status
 - Always review generated SQL before applying
 - Use meaningful changeSet IDs and author names
 - Group related changes in the same file
-- Test rollback procedures
+- Test rollback procedures 
