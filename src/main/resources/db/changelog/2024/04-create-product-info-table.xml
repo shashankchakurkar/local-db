@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <changeSet id="005" author="shashank">
+        <sql>
+            CREATE TABLE product_info (
+                id BIGSERIAL PRIMARY KEY,
+                product_id BIGINT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+                manufacturer VARCHAR(100),
+                warranty_period INTEGER DEFAULT 12,
+                weight DECIMAL(8,2),
+                dimensions VARCHAR(50),
+                color VARCHAR(30),
+                material VARCHAR(50),
+                origin_country VARCHAR(50),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(product_id)
+            );
+        </sql>
+        
+        <sql>
+            CREATE INDEX idx_product_info_manufacturer ON product_info(manufacturer);
+            CREATE INDEX idx_product_info_origin ON product_info(origin_country);
+        </sql>
+        
+        <rollback>
+            DROP TABLE product_info;
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
